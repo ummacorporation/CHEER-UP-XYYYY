@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soft Landing — A Gentle Sanctuary</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F1',
+            linen: '#F3ECE4',
+            peach: '#F7DFD4',
+            rose: '#E2A8A8',
+            roseDeep: '#C57B7B',
+            sage: '#B8C9BA',
+            sageDeep: '#6B8570',
+            cocoa: '#4A3F3B',
+            cocoaSoft: '#7A6B65',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base smooth scrolling and warm ambient canvas */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FAF6F1;
+      color: #4A3F3B;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 12% 10%, rgba(247, 223, 212, 0.55), transparent 45%),
+                  radial-gradient(circle at 88% 22%, rgba(184, 201, 186, 0.42), transparent 50%),
+                  radial-gradient(circle at 50% 85%, rgba(226, 168, 168, 0.32), transparent 55%),
+                  #FAF6F1;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Gentle floating ambient orbs in background */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+      50% { transform: translateY(-18px) translateX(10px) scale(1.04); }
+    }
+
+    .ambient-orb {
+      animation: floatSlow 12s ease-in-out infinite;
+    }
+    .ambient-orb-delayed {
+      animation: floatSlow 16s ease-in-out 3s infinite;
+    }
+
+    /* Breathing Circle Transitions */
+    .breath-orb {
+      transition-property: transform, box-shadow, background-color;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+
+    /* Burn Box Dissolve Animation */
+    @keyframes textDissolve {
+      0% {
+        opacity: 1;
+        filter: blur(0px);
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        opacity: 0.55;
+        filter: blur(3px);
+        transform: translateY(-10px) scale(0.99);
+        color: #C57B7B;
+      }
+      100% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(-28px) scale(0.96);
+      }
+    }
+
+    .dissolving-text {
+      animation: textDissolve 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating Sparkles & Petals */
+    @keyframes riseAndFade {
+      0% {
+        opacity: 0;
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.5);
+      }
+      20% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-140px) translateX(var(--drift-x, 20px)) rotate(var(--rot, 160deg)) scale(1.1);
+      }
+    }
+
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      animation: riseAndFade var(--dur, 2.2s) ease-out forwards;
+    }
+
+    /* Reminder Card Flip / Reveal Transition */
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-enter {
+      animation: cardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #DFD3C8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #CBBBA9;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-peach selection:text-cocoa">
+
+  <!-- Decorative Soft Background Blobs -->
+  <div aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="ambient-orb absolute -top-20 -left-16 w-80 h-80 rounded-full bg-peach/50 blur-3xl"></div>
+    <div class="ambient-orb-delayed absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-sage/35 blur-3xl"></div>
+    <div class="ambient-orb absolute bottom-10 left-1/4 w-72 h-72 rounded-full bg-rose/25 blur-3xl"></div>
+  </div>
+
+  <!-- Gentle Toast Notification (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-message" class="bg-cocoa text-cream px-5 py-3 rounded-full shadow-lg text-sm font-medium tracking-wide flex items-center gap-2">
+      <span>✨</span>
+      <span id="toast-text">Saved gently</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10 sm:space-y-12">
+
+    <!-- Header / Warm Welcome -->
+    <header class="text-center space-y-3 pt-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-peach/80 text-xs font-medium text-cocoaSoft shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-roseDeep animate-pulse"></span>
+        <span>Private • Offline • Just for you right now</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-5xl font-medium text-cocoa tracking-tight leading-tight">
+        Take a slow breath, love.
+      </h1>
+      <p class="text-cocoaSoft text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+        You don’t have to fix everything tonight. Drop your shoulders, unclench your jaw, and stay right here for a few quiet minutes.
+      </p>
+    </header>
+
+    <!-- 1. IMMEDIATE GROUNDING & 4-4-6 BREATHING -->
+    <section id="breathing-section" class="bg-white/75 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_40px_-15px_rgba(74,63,59,0.08)]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-sageDeep">01 • Nervous System Reset</span>
+          <h2 class="font-serif text-2xl font-medium text-cocoa mt-0.5">4 – 4 – 6 Gentle Breathing</h2>
+        </div>
+
+        <!-- Audio Chime Toggle -->
+        <button id="audio-toggle-btn" type="button"
+          class="self-start sm:self-auto inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-linen/90 hover:bg-peach/60 text-cocoa text-sm font-medium transition-colors border border-peach/60 focus:outline-none focus:ring-2 focus:ring-rose/50">
+          <span id="audio-icon" class="text-base">🔕</span>
+          <span id="audio-label">Soft Chimes: Off</span>
+        </button>
+      </div>
+
+      <!-- Visual Breathing Stage -->
+      <div class="flex flex-col items-center justify-center py-6 sm:py-8">
+        <div class="relative flex items-center justify-center w-56 h-56 sm:w-64 sm:h-64">
+          <!-- Outer soft halo ring -->
+          <div class="absolute inset-0 rounded-full border-2 border-dashed border-rose/40"></div>
+          <div class="absolute inset-4 rounded-full bg-peach/30"></div>
+
+          <!-- Expanding/Contracting Breathing Circle -->
+          <div id="breath-circle"
+            class="breath-orb w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-gradient-to-br from-peach via-rose/65 to-sage/70 shadow-lg flex flex-col items-center justify-center text-center p-4"
+            style="transform: scale(1); transition-duration: 1000ms;">
+            <span id="breath-timer" class="font-serif text-2xl sm:text-3xl font-medium text-cocoa">Ready</span>
+          </div>
+        </div>
+
+        <!-- Pacing Cue Text -->
+        <p id="breath-cue" class="font-serif text-xl sm:text-2xl text-cocoa mt-6 text-center min-h-[2rem]">
+          Press start whenever you’re ready.
+        </p>
+        <p id="breath-subcue" class="text-sm text-cocoaSoft mt-1 text-center">
+          4s inhale • 4s gentle hold • 6s slow exhale
+        </p>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-3 mt-6">
+          <button id="breath-start-btn" type="button"
+            class="px-7 py-3 rounded-2xl bg-cocoa hover:bg-cocoa/90 text-cream font-medium text-sm sm:text-base shadow-md hover:shadow-lg transition-all active:scale-95">
+            Begin Breathing
+          </button>
+          <button id="breath-stop-btn" type="button" class="hidden px-5 py-3 rounded-2xl bg-linen hover:bg-peach/60 text-cocoa font-medium text-sm transition-all">
+            Pause
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MOOD CHECK-IN & TAILORED COMFORT -->
+    <section id="mood-section" class="bg-white/75 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_40px_-15px_rgba(74,63,59,0.08)]">
+      <div class="mb-5">
+        <span class="text-xs uppercase tracking-widest font-semibold text-roseDeep">02 • Right Where You Are</span>
+        <h2 class="font-serif text-2xl font-medium text-cocoa mt-0.5">How is your heart feeling right now?</h2>
+        <p class="text-sm text-cocoaSoft mt-1">Tap whichever feels closest—no explaining required.</p>
+      </div>
+
+      <!-- Mood Pills -->
+      <div id="mood-buttons" class="flex flex-wrap gap-2.5 sm:gap-3">
+        <button type="button" data-mood="overwhelmed"
+          class="mood-btn px-4 py-3 rounded-2xl bg-linen hover:bg-peach/70 text-cocoa text-sm font-medium transition-all border border-transparent flex items-center gap-2 active:scale-95">
+          <span>🌊</span><span>Overwhelmed</span>
+        </button>
+        <button type="button" data-mood="heavy"
+          class="mood-btn px-4 py-3 rounded-2xl bg-linen hover:bg-peach/70 text-cocoa text-sm font-medium transition-all border border-transparent flex items-center gap-2 active:scale-95">
+          <span>🌧️</span><span>Heavy &amp; Sad</span>
+        </button>
+        <button type="button" data-mood="missing"
+          class="mood-btn px-4 py-3 rounded-2xl bg-linen hover:bg-peach/70 text-cocoa text-sm font-medium transition-all border border-transparent flex items-center gap-2 active:scale-95">
+          <span>🌙</span><span>Missing Someone</span>
+        </button>
+        <button type="button" data-mood="distraction"
+          class="mood-btn px-4 py-3 rounded-2xl bg-linen hover:bg-peach/70 text-cocoa text-sm font-medium transition-all border border-transparent flex items-center gap-2 active:scale-95">
+          <span>🍃</span><span>Need a Distraction</span>
+        </button>
+        <button type="button" data-mood="hug"
+          class="mood-btn px-4 py-3 rounded-2xl bg-linen hover:bg-peach/70 text-cocoa text-sm font-medium transition-all border border-transparent flex items-center gap-2 active:scale-95">
+          <span>🧸</span><span>Just Need a Hug</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Comfort Response Card -->
+      <div id="mood-response" class="hidden mt-6 rounded-2xl bg-gradient-to-br from-peach/50 via-linen/80 to-sage/30 border border-peach p-5 sm:p-6 space-y-4 transition-all">
+        <div class="space-y-2">
+          <p id="mood-validation" class="font-serif text-lg sm:text-xl text-cocoa leading-relaxed"></p>
+        </div>
+
+        <div class="bg-white/80 rounded-xl p-4 border border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sageDeep">Tiny 1-Minute Micro-Action</span>
+            <p id="mood-action" class="text-sm sm:text-base text-cocoa font-medium"></p>
+          </div>
+          <button id="mood-action-done-btn" type="button"
+            class="self-start sm:self-center shrink-0 px-4 py-2 rounded-xl bg-sage/50 hover:bg-sage/80 text-cocoa text-xs font-semibold transition-colors">
+            I did this ✨
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UNSENT LETTER / "LET IT OUT" BURN BOX -->
+    <section id="release-section" class="bg-white/75 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_40px_-15px_rgba(74,63,59,0.08)]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-roseDeep">03 • Safe Unsent Space</span>
+          <h2 class="font-serif text-2xl font-medium text-cocoa mt-0.5">The “Let It Out” Release Box</h2>
+        </div>
+        <span class="text-xs text-cocoaSoft">Never saved or sent anywhere. Dissolves completely.</span>
+      </div>
+
+      <p class="text-sm text-cocoaSoft mb-4 leading-relaxed">
+        Write the messy thoughts, the text you shouldn’t send, the things you wish they understood, or simply how tired your heart feels. When you’re ready, let it turn into light.
+      </p>
+
+      <div class="relative">
+        <textarea id="unsent-textarea" rows="5"
+          placeholder="Say everything you're holding inside... nobody will ever read this but you."
+          class="w-full rounded-2xl bg-linen/70 focus:bg-white border border-peach/80 focus:border-rose focus:ring-2 focus:ring-rose/30 p-4 sm:p-5 text-cocoa placeholder:text-cocoaSoft/60 text-base leading-relaxed resize-none transition-all outline-none"></textarea>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
+        <span id="release-status" class="text-xs text-cocoaSoft italic">
+          Your words stay 100% in your browser until you release them.
+        </span>
+
+        <button id="release-btn" type="button"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-roseDeep to-rose text-white font-medium text-sm shadow-md hover:shadow-lg transition-all active:scale-95">
+          <span>✨</span>
+          <span>Release &amp; Dissolve</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. "REASONS TO SMILE & GENTLE REMINDERS" DECK -->
+    <section id="reminders-section" class="bg-white/75 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_40px_-15px_rgba(74,63,59,0.08)]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-sageDeep">04 • Pocket Affirmations</span>
+          <h2 class="font-serif text-2xl font-medium text-cocoa mt-0.5">Gentle Reminders &amp; Small Joys</h2>
+        </div>
+        <span id="card-counter" class="text-xs font-medium text-cocoaSoft bg-linen px-3 py-1 rounded-full self-start sm:self-auto">
+          Card 1 of 14
+        </span>
+      </div>
+
+      <!-- Interactive Card Display -->
+      <div id="reminder-card" role="button" tabindex="0" aria-label="Tap to draw next gentle reminder"
+        class="cursor-pointer select-none rounded-3xl bg-gradient-to-br from-linen via-cream to-peach/50 border border-peach p-7 sm:p-10 min-h-[210px] flex flex-col items-center justify-center text-center shadow-inner hover:shadow-md transition-all group">
+        <span id="reminder-tag" class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-3">
+          Gentle Truth
+        </span>
+        <p id="reminder-text" class="font-serif text-xl sm:text-2xl text-cocoa leading-relaxed max-w-xl">
+          “You are allowed to grieve something that hurt you, and you are still going to bloom again.”
+        </p>
+        <span class="mt-6 text-xs text-cocoaSoft/80 group-hover:text-cocoa transition-colors flex items-center gap-1.5">
+          <span>Tap card or button below for another</span>
+          <span>↻</span>
+        </span>
+      </div>
+
+      <!-- Deck Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-5">
+        <button id="draw-card-btn" type="button"
+          class="px-6 py-3 rounded-2xl bg-cocoa hover:bg-cocoa/90 text-cream text-sm font-medium shadow-sm transition-all active:scale-95">
+          Draw Another Reminder ✨
+        </button>
+
+        <button id="toggle-add-reminder-btn" type="button"
+          class="px-4 py-3 rounded-2xl bg-linen hover:bg-peach/60 text-cocoa text-sm font-medium transition-colors">
+          + Add My Own Note
+        </button>
+      </div>
+
+      <!-- Add Custom Reminder Form (Hidden by default) -->
+      <form id="add-reminder-form" class="hidden mt-5 pt-5 border-t border-linen space-y-3">
+        <label for="custom-reminder-input" class="block text-sm font-medium text-cocoa">
+          Write a kind reminder to your future self (saved privately on this device):
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="custom-reminder-input" type="text" maxlength="180"
+            placeholder="e.g., I survived 100% of my hardest days so far."
+            class="flex-1 rounded-xl bg-linen/80 focus:bg-white border border-peach px-4 py-3 text-sm text-cocoa outline-none focus:ring-2 focus:ring-sage" />
+          <button type="submit"
+            class="px-5 py-3 rounded-xl bg-sageDeep hover:bg-sageDeep/90 text-white text-sm font-medium transition-colors shrink-0">
+            Save to Deck
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. TINY WIN TRACKER -->
+    <section id="wins-section" class="bg-white/75 backdrop-blur-md border border-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_40px_-15px_rgba(74,63,59,0.08)]">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-roseDeep">05 • Soft Care</span>
+          <h2 class="font-serif text-2xl font-medium text-cocoa mt-0.5">Tiny Wins Right Now</h2>
+          <p class="text-sm text-cocoaSoft mt-1">Zero pressure. Even checking off one tiny thing is worth celebrating.</p>
+        </div>
+        <div class="self-start sm:self-center text-right">
+          <span id="wins-count-badge" class="inline-block px-3.5 py-1.5 rounded-full bg-sage/35 text-cocoa text-xs font-semibold">
+            0 / 6 Gentle Wins
+          </span>
+        </div>
+      </div>
+
+      <!-- Checklist Grid -->
+      <div id="wins-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Populated dynamically via JS with localStorage persistence -->
+      </div>
+
+      <div class="mt-5 flex items-center justify-between text-xs text-cocoaSoft">
+        <span>Saved gently on your device for today.</span>
+        <button id="reset-wins-btn" type="button" class="underline hover:text-cocoa transition-colors">
+          Reset list
+        </button>
+      </div>
+    </section>
+
+    <!-- Grounding Footer -->
+    <footer class="text-center pb-8 pt-2 space-y-2">
+      <p class="font-serif italic text-cocoaSoft text-base">
+        “Be as gentle with yourself today as you would be with your best friend.”
+      </p>
+      <p class="text-xs text-cocoaSoft/75">
+        Everything here stays privately on your device • Soft Landing Sanctuary
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * Soft Landing — Interactive Sanctuary Logic
+     * All state is stored locally in browser localStorage; zero external tracking or network calls.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // =========================================================================
+      // 0. GENTLE TOAST & SPARKLE PARTICLE SYSTEM
+      // =========================================================================
+      const toastContainer = document.getElementById('toast-container');
+      const toastText = document.getElementById('toast-text');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        if (!toastContainer || !toastText) return;
+        toastText.textContent = message;
+        toastContainer.classList.remove('opacity-0', 'translate-y-4');
+        toastContainer.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastContainer.classList.remove('opacity-100', 'translate-y-0');
+          toastContainer.classList.add('opacity-0', 'translate-y-4');
+        }, 2800);
+      }
+
+      /**
+       * Spawns floating soft petals/sparkles from an element or coordinates
+       */
+      function spawnParticles(originEl, symbols = ['✨', '🌸', '🤍', '🌿', '💫'], count = 14) {
+        const rect = originEl
+          ? originEl.getBoundingClientRect()
+          : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('span');
+          particle.className = 'particle text-lg sm:text-xl select-none';
+          particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+          const startX = rect.left + (rect.width * Math.random());
+          const startY = rect.top + (rect.height * (0.3 + Math.random() * 0.5));
+          const driftX = (Math.random() - 0.5) * 140;
+          const rotation = (Math.random() - 0.5) * 320;
+          const duration = 1.6 + Math.random() * 1.1;
+
+          particle.style.left = `${startX}px`;
+          particle.style.top = `${startY}px`;
+          particle.style.setProperty('--drift-x', `${driftX}px`);
+          particle.style.setProperty('--rot', `${rotation}deg`);
+          particle.style.setProperty('--dur', `${duration}s`);
+
+          document.body.appendChild(particle);
+          setTimeout(() => particle.remove(), duration * 1000 + 100);
+        }
+      }
+
+      // =========================================================================
+      // 1. WEB AUDIO API SOOTHING AMBIENT CHIME + 4-4-6 BREATHING GUIDE
+      // =========================================================================
+      let audioCtx = null;
+      let audioEnabled = false;
+
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+
+      /**
+       * Plays a warm, soft sine/triangle harmonic bell chime using Web Audio API
+       */
+      function playSoftChime(freq = 432, duration = 2.4) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+
+          // Primary warm tone
+          const osc1 = audioCtx.createOscillator();
+          const osc2 = audioCtx.createOscillator();
+          const gainNode = audioCtx.createGain();
+
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          // Gentle octave harmonic overtone
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 1.5, now);
+
+          const overtoneGain = audioCtx.createGain();
+          overtoneGain.gain.setValueAtTime(0.08, now);
+
+          // Smooth attack and long gentle decay
+          gainNode.gain.setValueAtTime(0.0001, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.14, now + 0.12);
+          gainNode.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(gainNode);
+          osc2.connect(overtoneGain);
+          overtoneGain.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration);
+          osc2.stop(now + duration);
+        } catch (err) {
+          // Fail silently if browser restricts audio
+        }
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        if (audioEnabled) {
+          audioIcon.textContent = '🔔';
+          audioLabel.textContent = 'Soft Chimes: On';
+          audioToggleBtn.classList.add('bg-peach/70', 'border-rose');
+          playSoftChime(528, 2.2);
+          showToast('Gentle chimes enabled');
+        } else {
+          audioIcon.textContent = '🔕';
+          audioLabel.textContent = 'Soft Chimes: Off';
+          audioToggleBtn.classList.remove('bg-peach/70', 'border-rose');
+        }
+      });
+
+      // Breathing Cycle State Machine (4s Inhale -> 4s Hold -> 6s Exhale)
+      const breathCircle = document.getElementById('breath-circle');
+      const breathTimer = document.getElementById('breath-timer');
+      const breathCue = document.getElementById('breath-cue');
+      const breathStartBtn = document.getElementById('breath-start-btn');
+      const breathStopBtn = document.getElementById('breath-stop-btn');
+
+      let isBreathing = false;
+      let breathInterval = null;
+
+      const breathPhases = [
+        { name: 'inhale', duration: 4, cue: 'Inhale gently through your nose...', scale: 1.48, freq: 396 },
+        { name: 'hold',   duration: 4, cue: 'Hold softly... let your shoulders drop.', scale: 1.48, freq: 440 },
+        { name: 'exhale', duration: 6, cue: 'Let it all go... slow, warm exhale.', scale: 1.0,  freq: 330 }
+      ];
+
+      function runBreathingCycle() {
+        let phaseIndex = 0;
+        let secondsLeft = breathPhases[0].duration;
+
+        function applyPhase(phase) {
+          breathCue.textContent = phase.cue;
+          breathTimer.textContent = `${phase.duration}s`;
+          breathCircle.style.transitionDuration = `${phase.duration * 1000}ms`;
+          breathCircle.style.transform = `scale(${phase.scale})`;
+          playSoftChime(phase.freq, 2.2);
+        }
+
+        applyPhase(breathPhases[0]);
+
+        breathInterval = setInterval(() => {
+          secondsLeft -= 1;
+          if (secondsLeft > 0) {
+            breathTimer.textContent = `${secondsLeft}s`;
+          } else {
+            phaseIndex = (phaseIndex + 1) % breathPhases.length;
+            const nextPhase = breathPhases[phaseIndex];
+            secondsLeft = nextPhase.duration;
+            applyPhase(nextPhase);
+          }
+        }, 1000);
+      }
+
+      breathStartBtn.addEventListener('click', () => {
+        if (isBreathing) return;
+        isBreathing = true;
+        breathStartBtn.classList.add('hidden');
+        breathStopBtn.classList.remove('hidden');
+        runBreathingCycle();
+      });
+
+      breathStopBtn.addEventListener('click', () => {
+        isBreathing = false;
+        clearInterval(breathInterval);
+        breathStartBtn.classList.remove('hidden');
+        breathStopBtn.classList.add('hidden');
+        breathCircle.style.transitionDuration = '900ms';
+        breathCircle.style.transform = 'scale(1)';
+        breathTimer.textContent = 'Ready';
+        breathCue.textContent = 'Whenever you need another breath, I’m right here.';
+      });
+
+      // =========================================================================
+      // 2. MOOD CHECK-IN & TAILORED COMFORT
+      // =========================================================================
+      const moodData = {
+        overwhelmed: {
+          validation: '“It makes complete sense that you feel overloaded right now. You have been carrying so much at once—you are allowed to put everything down for the next sixty seconds.”',
+          action: 'Name 3 quiet things you can see in the room right now, and let your shoulders fall two inches away from your ears.'
+        },
+        heavy: {
+          validation: '“Heartache feels physically heavy, and you don’t have to force a smile or rush your healing. Let yourself be tender tonight; sadness is proof of how deeply you care.”',
+          action: 'Place one warm hand right over the center of your chest and take three slow, unhurried breaths.'
+        },
+        missing: {
+          validation: '“Missing someone can ache in waves, even when you know why things had to change. Reaching for memories doesn’t mean you’re moving backward—it just means you’re human.”',
+          action: 'Put your phone face-down for 5 minutes and wrap yourself in a soft blanket, hoodie, or warm cup of tea.'
+        },
+        distraction: {
+          validation: '“Your mind has been working overtime trying to make sense of everything. Giving your brain a gentle vacation isn’t avoiding your feelings—it’s recharging your battery.”',
+          action: 'Look out a window or across the room and find one tiny color or texture you hadn’t noticed today.'
+        },
+        hug: {
+          validation: '“Sending you the biggest, warmest virtual squeeze right now. You are safe, you are deeply worthy of gentle love, and you do not have to walk through this season alone.”',
+          action: 'Wrap both arms around your own shoulders in a butterfly hug and gently tap left, right, left, right for 15 seconds.'
+        }
+      };
+
+      const moodButtons = document.querySelectorAll('.mood-btn');
+      const moodResponse = document.getElementById('mood-response');
+      const moodValidation = document.getElementById('mood-validation');
+      const moodAction = document.getElementById('mood-action');
+      const moodActionDoneBtn = document.getElementById('mood-action-done-btn');
+
+      moodButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const moodKey = btn.dataset.mood;
+          const entry = moodData[moodKey];
+          if (!entry) return;
+
+          // Highlight active pill
+          moodButtons.forEach((b) => {
+            b.classList.remove('bg-peach', 'border-roseDeep/50', 'shadow-sm');
+            b.classList.add('bg-linen');
+          });
+          btn.classList.remove('bg-linen');
+          btn.classList.add('bg-peach', 'border-roseDeep/50', 'shadow-sm');
+
+          moodValidation.textContent = entry.validation;
+          moodAction.textContent = entry.action;
+
+          moodResponse.classList.remove('hidden');
+          moodResponse.classList.remove('card-enter');
+          void moodResponse.offsetWidth; // trigger reflow for smooth animation
+          moodResponse.classList.add('card-enter');
+
+          moodActionDoneBtn.textContent = 'I did this ✨';
+          moodActionDoneBtn.disabled = false;
+        });
+      });
+
+      moodActionDoneBtn.addEventListener('click', () => {
+        spawnParticles(moodActionDoneBtn, ['✨', '🌸', '🤍', '🌿'], 12);
+        playSoftChime(587.33, 1.8);
+        moodActionDoneBtn.textContent = 'So proud of you 🤍';
+        moodActionDoneBtn.disabled = true;
+        showToast('One gentle minute for yourself');
+      });
+
+      // =========================================================================
+      // 3. UNSENT LETTER / "LET IT OUT" BURN BOX
+      // =========================================================================
+      const unsentTextarea = document.getElementById('unsent-textarea');
+      const releaseBtn = document.getElementById('release-btn');
+      const releaseStatus = document.getElementById('release-status');
+      let isReleasing = false;
+
+      releaseBtn.addEventListener('click', () => {
+        if (isReleasing) return;
+        const text = unsentTextarea.value.trim();
+
+        if (!text) {
+          showToast('Write even a single word first, then let it go');
+          unsentTextarea.focus();
+          return;
+        }
+
+        isReleasing = true;
+        releaseBtn.disabled = true;
+        releaseStatus.textContent = 'Dissolving into light...';
+
+        // Trigger visual fade/blur animation and floating sparkles/petals
+        unsentTextarea.classList.add('dissolving-text');
+        spawnParticles(unsentTextarea, ['✨', '🌸', '🤍', '🦋', '💫', '🍃'], 24);
+        playSoftChime(528, 2.6);
+
+        setTimeout(() => {
+          unsentTextarea.value = '';
+          unsentTextarea.classList.remove('dissolving-text');
+          releaseStatus.textContent = 'Released. Your chest is a little lighter now.';
+          releaseBtn.disabled = false;
+          isReleasing = false;
+          showToast('Let go completely ✨');
+        }, 1850);
+      });
+
+      // =========================================================================
+      // 4. "REASONS TO SMILE & GENTLE REMINDERS" DECK (WITH LOCALSTORAGE)
+      // =========================================================================
+      const defaultReminders = [
+        { tag: 'Gentle Truth', text: '“You are allowed to grieve something that hurt you, and you are still going to bloom again.”' },
+        { tag: 'Self-Worth', text: '“The love you poured into someone else didn’t disappear—it came from inside you, which means it still belongs to you.”' },
+        { tag: 'Small Joy', text: '“Somewhere in your future is a slow Sunday morning where your heart feels completely light again.”' },
+        { tag: 'Permission Slip', text: '“You do not have to win the breakup, look unbothered, or have it all figured out today.”' },
+        { tag: 'Soft Reminder', text: '“Missing someone is just a feeling passing through like weather—it is not an instruction to go back.”' },
+        { tag: 'Self-Worth', text: '“The right people will never make you feel like you have to shrink or beg to be chosen.”' },
+        { tag: 'Small Joy', text: '“Think of fresh bedsheets, your favorite song at full volume, and the first sip of a warm drink.”' },
+        { tag: 'Gentle Truth', text: '“Healing isn’t a straight line. Having a hard evening does not erase all the progress you’ve made.”' },
+        { tag: 'Perspective', text: '“You haven’t even met all the people who are going to love you effortlessly yet.”' },
+        { tag: 'Soft Reminder', text: '“If your best friend felt the way you do right now, you would wrap her in a blanket and tell her she’s doing amazing. Offer yourself that same grace.”' },
+        { tag: 'Small Joy', text: '“Dogs still wag their tails when they see you, sunsets still paint the sky for free, and good days are quietly lining up for you.”' },
+        { tag: 'Self-Worth', text: '“Your softness is a superpower, never a flaw.”' }
+      ];
+
+      const STORAGE_REMINDERS_KEY = 'soft_landing_custom_reminders_v1';
+
+      function loadReminders() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_REMINDERS_KEY) || '[]');
+          if (Array.isArray(saved) && saved.length > 0) {
+            return [...saved, ...defaultReminders];
+          }
+        } catch (e) {
+          // Ignore storage errors
+        }
+        return [...defaultReminders];
+      }
+
+      let deck = loadReminders();
+      let currentCardIndex = 0;
+
+      const reminderCard = document.getElementById('reminder-card');
+      const reminderTag = document.getElementById('reminder-tag');
+      const reminderText = document.getElementById('reminder-text');
+      const cardCounter = document.getElementById('card-counter');
+      const drawCardBtn = document.getElementById('draw-card-btn');
+      const toggleAddReminderBtn = document.getElementById('toggle-add-reminder-btn');
+      const addReminderForm = document.getElementById('add-reminder-form');
+      const customReminderInput = document.getElementById('custom-reminder-input');
+
+      function renderCard(index, animate = true) {
+        const card = deck[index % deck.length];
+        reminderTag.textContent = card.tag;
+        reminderText.textContent = card.text;
+        cardCounter.textContent = `Card ${(index % deck.length) + 1} of ${deck.length}`;
+
+        if (animate) {
+          reminderCard.classList.remove('card-enter');
+          void reminderCard.offsetWidth;
+          reminderCard.classList.add('card-enter');
+        }
+      }
+
+      function nextCard() {
+        currentCardIndex = (currentCardIndex + 1) % deck.length;
+        renderCard(currentCardIndex, true);
+        playSoftChime(493.88, 1.5);
+      }
+
+      renderCard(0, false);
+
+      reminderCard.addEventListener('click', nextCard);
+      reminderCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextCard();
+        }
+      });
+      drawCardBtn.addEventListener('click', nextCard);
+
+      toggleAddReminderBtn.addEventListener('click', () => {
+        addReminderForm.classList.toggle('hidden');
+        if (!addReminderForm.classList.contains('hidden')) {
+          customReminderInput.focus();
+        }
+      });
+
+      addReminderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = customReminderInput.value.trim();
+        if (!raw) return;
+
+        const formatted = raw.startsWith('“') ? raw : `“${raw}”`;
+        const newEntry = { tag: 'Note From You 🤍', text: formatted };
+
+        try {
+          const existingCustom = JSON.parse(localStorage.getItem(STORAGE_REMINDERS_KEY) || '[]');
+          const updatedCustom = [newEntry, ...existingCustom];
+          localStorage.setItem(STORAGE_REMINDERS_KEY, JSON.stringify(updatedCustom));
+        } catch (err) {
+          // Fallback in-memory if localStorage unavailable
+        }
+
+        deck = [newEntry, ...deck];
+        currentCardIndex = 0;
+        renderCard(0, true);
+        customReminderInput.value = '';
+        addReminderForm.classList.add('hidden');
+        spawnParticles(reminderCard, ['✨', '🤍', '🌸'], 12);
+        showToast('Saved to your personal deck');
+      });
+
+      // =========================================================================
+      // 5. TINY WIN TRACKER (WITH LOCALSTORAGE & CELEBRATION SPARKLES)
+      // =========================================================================
+      const defaultWins = [
+        { id: 'water', label: 'Drank a glass of water', emoji: '💧' },
+        { id: 'breaths', label: 'Took three slow, deep breaths', emoji: '🌬️' },
+        { id: 'jaw', label: 'Unclenched my jaw & dropped my shoulders', emoji: '🌸' },
+        { id: 'phone', label: 'Put my phone down for 5 quiet minutes', emoji: '📵' },
+        { id: 'nourished', label: 'Ate something nourishing (even a small snack)', emoji: '🍓' },
+        { id: 'kindness', label: 'Spoke kindly to myself today', emoji: '🤍' }
+      ];
+
+      const STORAGE_WINS_KEY = 'soft_landing_tiny_wins_v1';
+
+      function loadCheckedWins() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_WINS_KEY) || '{}');
+          return typeof saved === 'object' && saved !== null ? saved : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      let checkedWins = loadCheckedWins();
+      const winsListEl = document.getElementById('wins-list');
+      const winsCountBadge = document.getElementById('wins-count-badge');
+      const resetWinsBtn = document.getElementById('reset-wins-btn');
+
+      function saveCheckedWins() {
+        try {
+          localStorage.setItem(STORAGE_WINS_KEY, JSON.stringify(checkedWins));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function updateWinsCounter() {
+        const total = defaultWins.length;
+        const completed = defaultWins.filter((w) => checkedWins[w.id]).length;
+        winsCountBadge.textContent = `${completed} / ${total} Gentle Wins`;
+      }
+
+      function renderWins() {
+        winsListEl.innerHTML = '';
+
+        defaultWins.forEach((win) => {
+          const isChecked = Boolean(checkedWins[win.id]);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isChecked));
+          btn.className = `w-full text-left p-4 rounded-2xl border transition-all flex items-center gap-3.5 active:scale-[0.99] ${
+            isChecked
+              ? 'bg-sage/30 border-sageDeep/40 text-cocoa shadow-sm'
+              : 'bg-linen/75 hover:bg-peach/45 border-transparent text-cocoa'
+          }`;
+
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+              isChecked
+                ? 'bg-sageDeep text-white text-xs font-bold'
+                : 'border-2 border-cocoaSoft/40 bg-white/70'
+            }">
+              ${isChecked ? '✓' : ''}
+            </span>
+            <span class="text-base shrink-0">${win.emoji}</span>
+            <span class="text-sm font-medium leading-snug ${isChecked ? 'line-through decoration-sageDeep/60 opacity-85' : ''}">
+              ${win.label}
+            </span>
+          `;
+
+          btn.addEventListener('click', () => {
+            const nextState = !checkedWins[win.id];
+            checkedWins[win.id] = nextState;
+            saveCheckedWins();
+            renderWins();
+            updateWinsCounter();
+
+            if (nextState) {
+              spawnParticles(btn, ['✨', '🌿', '🤍', '🌸'], 12);
+              playSoftChime(587.33, 1.6);
+              showToast('Tiny win celebrated ✨');
+            }
+          });
+
+          winsListEl.appendChild(btn);
+        });
+
+        updateWinsCounter();
+      }
+
+      resetWinsBtn.addEventListener('click', () => {
+        checkedWins = {};
+        saveCheckedWins();
+        renderWins();
+        showToast('Fresh start whenever you’re ready');
+      });
+
+      renderWins();
+    });
+  </script>
+</body>
+</html>
